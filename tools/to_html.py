@@ -38,7 +38,8 @@ def parse_bookmark_html(html_content, page_title=None, home_href="../index.html"
         host = host_of(href)
         if not host:
             return ''
-        return f'https://www.laolibab.cn/public/api/favicon_api.php?url={html_lib.escape(host)}&output=image'
+        # 示例：https://api.xinac.net/icon/?url=https://www.baidu.com
+        return f'https://api.xinac.net/icon/?url=https://{html_lib.escape(host)}'
 
     def slug(title):
         s = re.sub(r'[^\w\u4e00-\u9fff]', '', title)
